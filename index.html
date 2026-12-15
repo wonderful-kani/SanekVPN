@@ -1,57 +1,399 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SanekVPN</title>
-    <style>
-        /* Обнуляем отступы и растягиваем на весь экран */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Приглашение на каток 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', 'Arial', sans-serif;
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffe9f0 45%, #ffdce8 100%);
+      font-family: 'Comfortaa', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 16px 12px;
+      position: relative;
+    }
 
-            /* Белый фон с лёгким градиентом для "интересности" */
-            background: linear-gradient(145deg, #ffffff 0%, #f5f5f7 100%);
-            /* Можно добавить едва заметный узор, но оставим чистым */
-        }
+    .snowflake {
+      position: fixed;
+      top: -30px;
+      color: rgba(255, 150, 180, 0.4);
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+      user-select: none;
+    }
 
-        /* Главный текст */
-        h1 {
-            font-size: 6rem;      /* крупно */
-            font-weight: 900;      /* жирный */
-            color: #000000;        /* чёрный */
-            text-align: center;
-            letter-spacing: 2px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.05); /* лёгкая тень для объёма */
-            padding: 20px;
-            line-height: 1.2;
-            user-select: none;      /* чтобы случайно не выделить */
-        }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
 
-        /* Адаптация для маленьких экранов */
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 3.5rem;
-            }
-        }
+    .container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      width: 100%;
+      max-width: 480px;
+    }
 
-        @media (max-width: 400px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-        }
-    </style>
+    .subtitle {
+      font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+      color: #e91e63;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      transition: all 0.55s ease;
+    }
+
+    .subtitle.hide {
+      opacity: 0;
+      transform: translateY(-12px);
+      height: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+    }
+
+    .heart-wrapper {
+      position: relative;
+      width: min(420px, 92vw);
+      height: min(400px, 88vw);
+      margin: 0 auto 24px;
+    }
+
+    .photo {
+      position: absolute;
+      width: clamp(48px, 14vw, 68px);
+      height: clamp(48px, 14vw, 68px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 6px 18px rgba(233, 30, 99, 0.22);
+      opacity: 0;
+      transform: scale(0.25) translateY(-80px);
+      transition: all 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+
+    .photo.landed {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .photo.gathered {
+      transition: all 1.5s cubic-bezier(0.34, 1.25, 0.64, 1);
+    }
+
+    .center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(210px, 58vw);
+      z-index: 40;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .question {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+      line-height: 1.35;
+      color: #c2185b;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 16px 14px;
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(233, 30, 99, 0.13);
+      transition: all 0.5s ease;
+    }
+
+    .answer-text {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+      line-height: 1.4;
+      color: #c2185b;
+      opacity: 0;
+      transform: scale(0.88);
+      transition: all 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 18px 14px;
+      border-radius: 22px;
+      box-shadow: 0 10px 32px rgba(233, 30, 99, 0.16);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    .answer-text.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .question.hide {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      transition: all 0.5s ease;
+      padding: 0 4px;
+    }
+
+    .buttons.hide {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      font-size: clamp(1.05rem, 4.5vw, 1.2rem);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Comfortaa', sans-serif;
+      transition: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      min-width: 120px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+      color: white;
+    }
+
+    .btn-yes:active {
+      transform: scale(0.96);
+    }
+
+    .btn-no {
+      background: white;
+      color: #999;
+      border: 2px solid #f0c0d0;
+    }
+
+    .btn-no:active {
+      transform: scale(0.96);
+      background: #fff5f8;
+    }
+
+    /* Очень маленькие экраны */
+    @media (max-width: 360px) {
+      .heart-wrapper {
+        height: min(360px, 92vw);
+      }
+      .btn {
+        padding: 13px 26px;
+        min-width: 110px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Хуй те, а не ВПН</h1>
+
+  <div id="snow"></div>
+
+  <div class="container">
+    <div class="subtitle" id="subtitle">Сашуль...</div>
+
+    <div class="heart-wrapper" id="heart">
+      <div class="center-text">
+        <div class="question" id="question">
+          Ты пойдёшь со мной<br>на каток завтра?
+        </div>
+        <div class="answer-text" id="answer"></div>
+      </div>
+    </div>
+
+    <div class="buttons" id="buttons">
+      <button class="btn btn-yes" onclick="handleAnswer(true)">ДА 😺</button>
+      <button class="btn btn-no" onclick="handleAnswer(false)">нет 😿</button>
+    </div>
+  </div>
+
+  <script>
+    const photoUrls = [
+      "https://i.ibb.co/TxZdD8fB/photo-2026-12-15-23-40-12.jpg",
+      "https://i.ibb.co/7xWGZHVL/photo-2026-12-15-23-40-02.jpg",
+      "https://i.ibb.co/hFz0z71n/photo-2026-12-15-23-39-53.jpg",
+      "https://i.ibb.co/j9QH8mtx/photo-2026-12-15-23-39-48.jpg",
+      "https://i.ibb.co/6cGK0GY8/photo-2026-12-15-23-39-44.jpg",
+      "https://i.ibb.co/Vp58bHxx/photo-2026-12-15-23-39-37.jpg",
+      "https://i.ibb.co/DgjswnNC/photo-2026-12-15-23-39-28.jpg",
+      "https://i.ibb.co/GNwy3D0/photo-2026-12-15-23-39-26.jpg",
+      "https://i.ibb.co/xtF0wzGB/photo-2026-12-15-23-39-22.jpg",
+      "https://i.ibb.co/fzvCgsPt/photo-2026-12-15-23-40-59.jpg",
+      "https://i.ibb.co/VYGxbYX1/photo-2026-12-15-23-40-55.jpg",
+      "https://i.ibb.co/RpD4RwbT/photo-2026-12-15-23-40-32.jpg",
+      "https://i.ibb.co/39Ym5CdD/photo-2026-12-15-23-40-29.jpg",
+      "https://i.ibb.co/3mPysy5W/photo-2026-12-15-23-40-27.jpg",
+      "https://i.ibb.co/mVQrXZjf/photo-2026-12-15-23-40-20.jpg"
+    ];
+
+    function generateHeartPoints(count) {
+      const raw = [];
+      for (let i = 0; i < count; i++) {
+        const t = (i / count) * Math.PI * 2;
+        let x = 16 * Math.pow(Math.sin(t), 3);
+        let y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        raw.push({ x, y });
+      }
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      raw.forEach(p => {
+        minX = Math.min(minX, p.x);
+        maxX = Math.max(maxX, p.x);
+        minY = Math.min(minY, p.y);
+        maxY = Math.max(maxY, p.y);
+      });
+
+      const width = maxX - minX;
+      const targetWidth = count <= 10 ? 260 : count <= 14 ? 300 : 330;
+      const scale = targetWidth / width;
+
+      const offsetX = 210;
+      const offsetY = 195;
+
+      return raw.map(p => ({
+        x: offsetX + (p.x - (minX + maxX) / 2) * scale - 34,
+        y: offsetY + (p.y - (minY + maxY) / 2) * scale - 34
+      }));
+    }
+
+    function getRandomLandPositions(count) {
+      const positions = [];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 40 + Math.random() * 110;
+        positions.push({
+          x: 210 + Math.cos(angle) * radius - 34,
+          y: 195 + Math.sin(angle) * radius - 34
+        });
+      }
+      return positions;
+    }
+
+    function createPhotos() {
+      const container = document.getElementById('heart');
+      const count = photoUrls.length;
+      const heartPoints = generateHeartPoints(count);
+      const landPoints = getRandomLandPositions(count);
+
+      // Подстраиваем координаты под реальный размер контейнера
+      const wrapper = container.getBoundingClientRect();
+      const scaleX = wrapper.width / 420;
+      const scaleY = wrapper.height / 400;
+
+      heartPoints.forEach((heartPos, i) => {
+        const img = document.createElement('img');
+        img.src = photoUrls[i];
+        img.className = 'photo';
+        img.alt = '';
+        
+        img.style.left = (150 + Math.random() * 120) * scaleX + 'px';
+        img.style.top = '-90px';
+        
+        container.appendChild(img);
+
+        setTimeout(() => {
+          img.style.left = landPoints[i].x * scaleX + 'px';
+          img.style.top = landPoints[i].y * scaleY + 'px';
+          img.classList.add('landed');
+        }, 180 + i * 60);
+
+        setTimeout(() => {
+          img.classList.add('gathered');
+          img.style.left = heartPos.x * scaleX + 'px';
+          img.style.top = heartPos.y * scaleY + 'px';
+        }, 2000 + i * 38);
+      });
+    }
+
+    async function sendToTelegram(text) {
+      const token = '8433558542:AAEKRr5sAb5Dt86tA2NdauhCOu65iGoUj_0';
+      const chatId = '5937286808';
+      
+      try {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text,
+            parse_mode: 'HTML'
+          })
+        });
+      } catch (e) {}
+    }
+
+    function handleAnswer(isYes) {
+      const question = document.getElementById('question');
+      const answer = document.getElementById('answer');
+      const buttons = document.getElementById('buttons');
+      const subtitle = document.getElementById('subtitle');
+
+      buttons.classList.add('hide');
+      question.classList.add('hide');
+      subtitle.classList.add('hide');
+
+      setTimeout(() => {
+        if (isYes) {
+          answer.innerHTML = 'Халасо,<br>тогда в 16 у тебя 💕';
+          sendToTelegram('😺 Она нажала <b>ДА</b>!\nПойдёт с тобой на каток!');
+        } else {
+          answer.innerHTML = 'ответ<br>неверный 😿';
+          sendToTelegram('😿 Она нажала <b>нет</b>');
+        }
+        answer.classList.add('show');
+      }, 300);
+    }
+
+    function createSnowflakes() {
+      const snow = document.getElementById('snow');
+      const symbols = ['❄', '✦', '♡', '✧', '⋆'];
+      
+      for (let i = 0; i < 16; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (10 + Math.random() * 13) + 'px';
+        flake.style.animationDuration = (7 + Math.random() * 10) + 's';
+        flake.style.animationDelay = Math.random() * 6 + 's';
+        snow.appendChild(flake);
+      }
+    }
+
+    window.onload = () => {
+      createSnowflakes();
+      // Небольшая задержка, чтобы размеры контейнера успели рассчитаться
+      setTimeout(createPhotos, 50);
+    };
+  </script>
 </body>
 </html>
